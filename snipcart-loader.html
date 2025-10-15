@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Snipcart Loader</title>
+
+  <!-- Snipcart v3 Core -->
+  <link rel="stylesheet"
+        href="https://cdn.snipcart.com/themes/v3.3.0/default/snipcart.css" />
+  <script async
+          src="https://cdn.snipcart.com/themes/v3.3.0/default/snipcart.js"></script>
+
+  <style>body{margin:0;background:transparent}</style>
+</head>
+<body>
+  <!-- Snipcart root element -->
+  <div id="snipcart"
+       data-api-key="OWU3YWMzMjQtZjg1Ni00YjNlLTk2Y2MtOGE5NzUyOTkyMzRmNjM4OTQ0MjMyMjc1OTIzNTgy"
+       hidden
+       class="snipcart-theme">
+  </div>
+
+  <script>
+    // Bridge that listens for a message from Squarespace to open the cart
+    window.addEventListener("message", (e) => {
+      if (e.data === "open-cart" && window.Snipcart?.api) {
+        Snipcart.api.theme.cart.open();
+      }
+    });
+  </script>
+</body>
+</html>
